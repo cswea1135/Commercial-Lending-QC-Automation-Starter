@@ -1,0 +1,26 @@
+# Expected Outcomes (Synthetic Validation Set)
+
+## CL-2026-001
+- Core fields: Pass
+- Dates: Pass
+- Collateral description: Pass
+- Collateral value: Pass (~128% of loan)
+- Documents: Pass
+- Human review: No
+- Summary: Clean boarding package.
+
+## CL-2026-002
+- Core fields: Pass
+- Dates: Fail (maturity before origination)
+- Collateral description: Fail (blank)
+- Collateral value: Fail (missing)
+- Documents: Fail (missing security agreement and appraisal)
+- Human review: Yes
+- Summary: Multiple high-severity exceptions.
+
+## CL-2026-003
+- Core fields: Pass
+- Dates: Pass
+- Name consistency: Exception (minor variation)
+- Collateral description: Exception (generic)
+- Human review: Yes (low/medium severity items for confirmation)
