@@ -1,0 +1,29 @@
+# Process Analysis: Commercial Loan Boarding Quality Control
+
+## Current-state manual process
+Reviewers receive a newly boarded commercial loan package and complete a checklist covering:
+- Completeness of core fields (borrower, amount, rate, dates, purpose, collateral)
+- Consistency across application, note, and system records
+- Collateral description and value reasonableness
+- Presence of key documents (simulated here as flags)
+- Basic regulatory or policy flags
+
+Manual effort is high for high-volume boarding. Errors most often appear as missing fields, date inconsistencies, or incomplete collateral data.
+
+## Checklist items and automation suitability
+| Checklist Item                          | Type              | Automation Approach                  | Residual Human Role      |
+|-----------------------------------------|-------------------|--------------------------------------|--------------------------|
+| Required core fields present            | Deterministic     | Rules in n8n                         | Review exceptions only   |
+| Date logic (origination < maturity)     | Deterministic     | Rules in n8n                         | Review exceptions only   |
+| Loan amount and rate within ranges      | Deterministic     | Rules in n8n                         | Review exceptions only   |
+| Borrower name consistency               | AI-assisted       | Claude Skill                         | Confirm flagged mismatches |
+| Collateral description completeness     | AI-assisted       | Claude Skill                         | Confirm quality of description |
+| Collateral value vs loan amount         | Hybrid            | Rules + Claude commentary            | Final judgment on adequacy |
+| Document flags present                  | Deterministic     | Rules in n8n                         | Review missing docs      |
+| Overall observation summary             | AI-assisted       | Claude Skill (structured)            | Edit or accept draft     |
+
+## What the automation covers
+Deterministic checks run first. The Claude Skill receives the loan record + rule results and produces a structured QC report with cited evidence. High-severity or low-confidence items are routed for human review.
+
+## Criteria preservation
+The Skill is instructed to apply only the defined checklist items and never invent values or policy.
