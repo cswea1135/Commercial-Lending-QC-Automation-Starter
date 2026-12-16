@@ -1,0 +1,56 @@
+{
+  "name": "Commercial Loan Boarding QC",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Load or receive synthetic loan\nconst loan = $input.first().json;\nconst rules = {\n  core_fields_present: !!(loan.borrower_name && loan.loan_amount && loan.interest_rate && loan.origination_date && loan.maturity_date && loan.purpose),\n  dates_logical: loan.origination_date < loan.maturity_date,\n  docs_present: !!(loan.note_present && loan.security_agreement_present)\n};\nreturn [{ json: { loan, rules } }];"
+      },
+      "name": "Deterministic Rules",
+      "type": "n8n-nodes-base.code",
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "model": "claude-3-5-sonnet-20241022",
+        "messages": {
+          "messageValues": [
+            {
+              "role": "user",
+              "content": "Apply the commercial-loan-boarding-qc skill to this loan and rules result:\n{{ JSON.stringify($json) }}"
+            }
+          ]
+        }
+      },
+      "name": "Claude Skill Review",
+      "type": "n8n-nodes-base.anthropic",
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.human_review_recommended }}",
+              "operation": "equal",
+              "value2": "Yes"
+            }
+          ]
+        }
+      },
+      "name": "Route for Human Review",
+      "type": "n8n-nodes-base.if",
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Deterministic Rules", "type": "main", "index": 0 }]] },
+    "Deterministic Rules": { "main": [[{ "node": "Claude Skill Review", "type": "main", "index": 0 }]] },
+    "Claude Skill Review": { "main": [[{ "node": "Route for Human Review", "type": "main", "index": 0 }]] }
+  }
+}
