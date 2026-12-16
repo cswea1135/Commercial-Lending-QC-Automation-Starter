@@ -1,0 +1,45 @@
+[
+  {
+    "loan_id": "CL-2026-001",
+    "borrower_name": "Apex Manufacturing LLC",
+    "loan_amount": 1250000,
+    "interest_rate": 7.25,
+    "origination_date": "2026-03-15",
+    "maturity_date": "2031-03-15",
+    "purpose": "Equipment purchase",
+    "collateral_description": "CNC machining equipment and related tooling located at 450 Industrial Pkwy",
+    "collateral_value": 1600000,
+    "note_present": true,
+    "security_agreement_present": true,
+    "appraisal_or_evaluation_present": true
+  },
+  {
+    "loan_id": "CL-2026-002",
+    "borrower_name": "Harbor Logistics Inc",
+    "loan_amount": 850000,
+    "interest_rate": 6.90,
+    "origination_date": "2026-04-01",
+    "maturity_date": "2026-03-01",
+    "purpose": "Working capital",
+    "collateral_description": "",
+    "collateral_value": null,
+    "note_present": true,
+    "security_agreement_present": false,
+    "appraisal_or_evaluation_present": false
+  },
+  {
+    "loan_id": "CL-2026-003",
+    "borrower_name": "Summit Retail Group",
+    "alternate_name": "Summit Retail Group LLC",
+    "loan_amount": 2100000,
+    "interest_rate": 7.50,
+    "origination_date": "2026-02-10",
+    "maturity_date": "2030-02-10",
+    "purpose": "Real estate acquisition",
+    "collateral_description": "Commercial property",
+    "collateral_value": 2400000,
+    "note_present": true,
+    "security_agreement_present": true,
+    "appraisal_or_evaluation_present": true
+  }
+]
