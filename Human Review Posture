@@ -1,0 +1,7 @@
+# Human Review Posture
+
+- The workflow and Skill produce draft observations and evidence only.
+- Final QC disposition is always made by a human reviewer.
+- Items marked Exception, Fail, or Insufficient Evidence, or any High severity, are routed for review.
+- Clean Pass results may be logged with optional sampling review.
+- Every run logs: loan_id, skill version, rule results, Claude output, and routing decision.
