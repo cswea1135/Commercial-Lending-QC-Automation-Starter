@@ -1,0 +1,6 @@
+# Governance Notes (Starter)
+
+- Skill and workflow are version-controlled.
+- Only synthetic data used.
+- In production: least-privilege data access, full run logging, change control on Skill updates, and model-risk / AI governance review before expanding autonomy.
+- Outputs remain reconstructible for audit.
